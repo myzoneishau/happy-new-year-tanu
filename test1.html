@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year My Love</title>
+  <link href="https://fonts.googleapis.com/css?family=Sofia" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      color: #fff;
+    }
+    .slider { max-width: 720px; width: 100%; position: relative; padding: 10px; }
+    .slide {
+      display: none;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: fadeIn 0.8s ease;
+    }
+    .slide.active { display: block; }
+
+    h1 { font-family: 'Great Vibes', cursive; font-size: 56px; margin-bottom: 20px; }
+    h2 { font-size: 26px; margin-bottom: 15px; font-weight: 400; }
+    p { font-size: 17px; line-height: 1.7; margin-bottom: 20px; min-height: 60px; }
+
+    .btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      background: #ff5f7e;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #ff3f63; }
+
+    .images { display: flex; gap: 15px; justify-content: center; margin-bottom: 15px; flex-wrap: wrap; }
+    .images img {
+      width: 46%;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .calendar {
+      font-size: 40px;
+      letter-spacing: 3px;
+      animation: pop 1.2s infinite alternate;
+      margin-bottom: 15px;
+    }
+
+    .heart { font-size: 42px; animation: pulse 1.5s infinite; }
+
+    @keyframes fadeIn { from { opacity:0; transform:translateY(20px);} to {opacity:1; transform:none;} }
+    @keyframes pulse { 0%{transform:scale(1);}50%{transform:scale(1.2);}100%{transform:scale(1);} }
+    @keyframes pop { from{transform:scale(1);} to{transform:scale(1.12);} }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<audio id="bgMusic" src="audio.mp3"></audio>
+
+<div class="slider" id="slider">
+
+  <!-- Slide 1 -->
+  <div class="slide active">
+    <h1>Before We Begin…</h1>
+    <p class="type" data-text="This little surprise is best experienced with your volume at maximum 🎧❤️"></p>
+    <p class="type" data-text="Please turn up your volume before proceeding."></p>
+    <div class="btns">
+      <button class="btn" onclick="nextSlide(true)">Volume Max ✅</button>
+      <button class="btn" onclick="alert('Please increase volume for the best experience ❤️')">Not Yet</button>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <h2>Our Beautiful Moments</h2>
+    <div class="images">
+      <img src="ok1.png" alt="Us">
+      <img src="ok2.png" alt="Together">
+    </div>
+    <p class="type" data-text="Every picture with you holds a thousand memories. You are my peace, my happiness, and my forever."></p>
+    <div class="btns">
+      <button class="btn" onclick="prevSlide()">⬅ Back</button>
+      <button class="btn" onclick="nextSlide()">Proceed ➜</button>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <h2>A Date Close To My Heart</h2>
+    <div class="calendar">18 / 10 / 2025</div>
+    <p class="type" data-text="A date that means everything to me, because it marks a promise written by destiny."></p>
+    <div class="btns">
+      <button class="btn" onclick="prevSlide()">⬅ Back</button>
+      <button class="btn" onclick="nextSlide()">Proceed ➜</button>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <h2>My Promise To You 💍</h2>
+    <p class="type" data-text="I promise to love you endlessly, support your dreams, and stand by you through every joy and every storm. You are my today, my tomorrow, and my always.Happy new year my love"></p>
+    <div class="heart">💖</div>
+    <p style="margin-top:15px;">Forever yours,Sree<br><strong>Your Shau</strong></p>
+    <div class="btns">
+      <button class="btn" onclick="prevSlide()">⬅ Back</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const music = document.getElementById('bgMusic');
+
+  function showSlide(index) {
+    slides.forEach(s => s.classList.remove('active'));
+    slides[index].classList.add('active');
+    typeText(slides[index]);
+  }
+
+  function nextSlide(startMusic = false) {
+    if (startMusic) music.play();
+    if (currentSlide < slides.length - 1) currentSlide++;
+    showSlide(currentSlide);
+  }
+
+  function prevSlide() {
+    if (currentSlide > 0) currentSlide--;
+    showSlide(currentSlide);
+  }
+
+  function typeText(slide) {
+    slide.querySelectorAll('.type').forEach(el => {
+      el.innerHTML = '';
+      const text = el.dataset.text;
+      let i = 0;
+      const interval = setInterval(() => {
+        el.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(interval);
+      }, 35);
+    });
+  }
+
+  let startX = 0;
+  const slider = document.getElementById('slider');
+  slider.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+  slider.addEventListener('touchend', e => {
+    const endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) nextSlide();
+    if (endX - startX > 50) prevSlide();
+  });
+
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }
+  setInterval(createHeart, 700);
+
+  typeText(slides[0]);
+</script>
+
+</body>
+</html>
